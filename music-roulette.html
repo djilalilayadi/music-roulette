@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Music Roulette</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import a Casino-style font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="main-stage">
+        <!-- The Physical Cabinet -->
+        <div class="cabinet">
+
+            <!-- Decorative Top Arch/Light -->
+            <div class="cabinet-top">
+                <div class="lights-row">
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                    <div class="light"></div>
+                </div>
+            </div>
+
+            <!-- Marquee / Header -->
+            <div class="marquee t-bezel">
+                <div class="glass-reflection-top"></div>
+                <div class="marquee-content">
+                    <div class="casino-logo">
+                        <span class="small-text"></span>
+                        <span class="large-text"></span>
+                    </div>
+                    <div class="casino-logo-sub">
+                        <span class="highlight-text"></span>
+                        <span class="number-text"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Reel Area -->
+            <div class="reel-area t-bezel">
+                <div class="wood-panel"> <!-- Decorative side panel inside -->
+                    <div class="arrow-indicator">►</div>
+                </div>
+
+                <!-- The Reels Window -->
+                <div class="reels-frame">
+                    <div class="reels-container">
+                        <!-- Number Reel -->
+                        <div class="reel-window">
+                            <div class="slot-reel" id="reel-1">
+                                <span class="slot-value slot-number" id="number">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Artist Reel -->
+                        <div class="reel-window">
+                            <div class="slot-reel" id="reel-2">
+                                <span class="slot-value slot-artist" id="artist">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Song Reel -->
+                        <div class="reel-window">
+                            <div class="slot-reel" id="reel-3">
+                                <span class="slot-value slot-song" id="song">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wood-panel right"></div>
+            </div>
+
+            <!-- Control Deck / Button Bar -->
+            <div class="control-deck t-bezel">
+                <div class="deck-plate">
+                    <button class="spin-button" onclick="handleSpin()">
+                        <span class="btn-text">SPIN</span>
+                    </button>
+
+                    <!-- Coin Slot Decoration -->
+                    <div class="coin-slot">
+                        <div class="coin-hole"></div>
+                        <span class="coin-text">INSERT COIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Paytable / Results Display area -->
+            <div class="paytable-area t-bezel">
+                <div class="paytable-glass">
+                    <div class="result-display hidden" id="result">
+                        <div class="now-playing-label">WINNER!</div>
+                        <div class="info-grid">
+                            <img id="albumCover" class="album-art hidden" src="" alt="Art">
+                            <div class="track-info">
+                                <h2 id="resultArtist">Artist</h2>
+                                <p id="resultSong">Song Name</p>
+                                <span class="badge" id="resultNumber">#0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Default view (Attract Mode) -->
+                    <div class="attract-mode" id="attractMode">
+                        <div class="pay-row">
+                            <span class="symbol">🍒</span> <span class="symbol">🍒</span> <span class="symbol">🍒</span>
+                            <span class="pay-val">JACKPOT</span>
+                        </div>
+                        <div class="pay-row">
+                            <span class="symbol">🎵</span> <span class="symbol">🎵</span> <span class="symbol">🎵</span>
+                            <span class="pay-val">MAX VOL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Lever (Positioned absolute to cabinet) -->
+            <div class="lever-wrapper">
+                <div class="lever-housing"></div>
+                <div class="lever-shaft"></div>
+                <div class="lever-knob" onclick="handleSpin()"></div>
+            </div>
+
+            <!-- Bottom Stand -->
+            <div class="cabinet-foot"></div>
+
+        </div> <!-- End Cabinet -->
+    </div>
+
+    <!-- Hidden native button if referenced by script -->
+    <button id="spinButton" style="display:none;"></button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
